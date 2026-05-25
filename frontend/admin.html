@@ -12,13 +12,13 @@
     <div class="logo">FreshMart Admin</div>
     <nav>
       <a href="index.html">Home</a>
-      <a href="products.html">Products</a>
-      <a href="admin.html">Admin</a>
+      <a href="admin.html" class="active">Manage Products</a>
+      <a href="#admin-orders-section">Orders</a>
       <a href="#" id="logout-link">Logout</a>
     </nav>
   </header>
 
-  <section class="section">
+  <section class="section" id="admin-products-section">
     <h2>Admin Dashboard</h2>
 
     <div class="admin-grid">
@@ -44,10 +44,12 @@
     </div>
   </section>
 
-  <section class="section light">
+  <section class="section light" id="admin-orders-section">
     <h2>All Orders</h2>
     <div id="admin-orders"></div>
   </section>
+
+  <div id="admin-toast" class="toast hidden" role="status" aria-live="polite"></div>
 
   <script src="js/config.js"></script>
   <script src="js/cart.js"></script>

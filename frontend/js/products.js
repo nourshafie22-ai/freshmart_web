@@ -14,7 +14,14 @@ document.addEventListener("DOMContentLoaded", () => {
 async function loadProducts() {
   try {
     const response = await fetch(`${API_BASE_URL}/products`);
+    if (!response.ok) {
+      throw new Error(`Products request failed with status ${response.status}`);
+    }
+
     products = await response.json();
+    if (!Array.isArray(products)) {
+      throw new Error("Products response was not a list");
+    }
 
     const selectedCategory = getCategoryFromURL();
 
@@ -27,7 +34,10 @@ async function loadProducts() {
 
   } catch (error) {
     console.error("Error loading products:", error);
-    productsContainer.innerHTML = "<p>Failed to load products.</p>";
+
+    if (productsContainer) {
+      productsContainer.innerHTML = "<p>Failed to load products.</p>";
+    }
   }
 }
 
@@ -96,11 +106,16 @@ function addToCart(productId, button) {
   const product = products.find(item => String(item._id || item.id) === String(productId));
 
   if (!product) {
-    alert("Product not found.");
+    showUserToast("Product not found.", "error");
     return;
   }
 
-  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+  if (Number(product.stock) <= 0) {
+    showUserToast(`${product.name} is out of stock.`, "error");
+    return;
+  }
+
+  let cart = readStoredArray("cart");
 
   const existingItem = cart.find(item =>
     String(item._id || item.id || item.productId) === String(productId)
@@ -108,7 +123,7 @@ function addToCart(productId, button) {
 
   if (existingItem) {
     if (Number(existingItem.quantity) >= Number(product.stock)) {
-      alert(`Only ${product.stock} item(s) left in stock.`);
+      showUserToast(`Maximum stock reached: only ${product.stock} ${product.name} item(s) available.`, "error");
       return;
     }
 
@@ -123,6 +138,7 @@ function addToCart(productId, button) {
 
   localStorage.setItem("cart", JSON.stringify(cart));
   updateCartCount();
+  showUserToast(`${product.name} added to cart.`, "success");
 
   if (button) {
     button.textContent = "Added!";
@@ -135,8 +151,28 @@ function addToCart(productId, button) {
   }
 }
 
+function showUserToast(message, type = "success") {
+  let toast = document.getElementById("user-toast");
+
+  if (!toast) {
+    toast = document.createElement("div");
+    toast.id = "user-toast";
+    toast.setAttribute("role", "status");
+    toast.setAttribute("aria-live", "polite");
+    document.body.appendChild(toast);
+  }
+
+  toast.textContent = message;
+  toast.className = `toast ${type}`;
+
+  clearTimeout(showUserToast.timeoutId);
+  showUserToast.timeoutId = setTimeout(() => {
+    toast.classList.add("hidden");
+  }, 3000);
+}
+
 function updateCartCount() {
-  const cart = JSON.parse(localStorage.getItem("cart")) || [];
+  const cart = readStoredArray("cart");
 
   const totalItems = cart.reduce((sum, item) => {
     return sum + Number(item.quantity || 0);

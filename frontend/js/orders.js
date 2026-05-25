@@ -50,7 +50,7 @@ async function loadMyOrders() {
         <ul>
           ${order.items.map(item => `
             <li>
-              ${item.product?.name || "Product"} -
+              ${item.product && item.product.name ? item.product.name : "Product"} -
               Quantity: ${item.quantity} -
               Price: EGP ${item.price}
             </li>

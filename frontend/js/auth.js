@@ -103,8 +103,11 @@ function logoutUser(event) {
 
 function updateAuthLinks() {
   const token = getToken();
+  const user = getUser();
   const loginLink = document.getElementById("login-link");
   const logoutLink = document.getElementById("logout-link");
+
+  updateAdminNavigation(user);
 
   if (token) {
     if (loginLink) loginLink.classList.add("hidden");
@@ -113,4 +116,15 @@ function updateAuthLinks() {
     if (loginLink) loginLink.classList.remove("hidden");
     if (logoutLink) logoutLink.classList.add("hidden");
   }
+}
+
+function updateAdminNavigation(user) {
+  if (!user || user.role !== "admin") return;
+
+  const productLinks = document.querySelectorAll(".navbar nav a[href='products.html']");
+
+  productLinks.forEach((link) => {
+    link.href = "admin.html";
+    link.textContent = "Manage Products";
+  });
 }

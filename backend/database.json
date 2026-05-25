@@ -23,6 +23,30 @@
       "email": "ziadghamry6@gmail.com",
       "password": "$2b$10$L/uzno97gR5VJB3zCF26qukwdM/wMni3TIspimJPEyP/liyJBfhfO",
       "role": "customer"
+    },
+    {
+      "id": "1777313920241",
+      "_id": "1777313920241",
+      "name": "jou",
+      "email": "joumanayasser@gmail.com",
+      "password": "$2b$10$wlZRkOM53eH9DmBpy5e6CuED9dHoD8hH.J9VjwuEb/prSJIh./brK",
+      "role": "customer"
+    },
+    {
+      "id": "1779215563553",
+      "_id": "1779215563553",
+      "name": "Dania",
+      "email": "daniagamal0@gmail.com",
+      "password": "$2b$10$/LVl0Q/Mpl5h9PBRhxHf1uTtDrm54WKCkzLpEGDSfbHY44rrcnrcW",
+      "role": "customer"
+    },
+    {
+      "id": "1779216589777",
+      "_id": "1779216589777",
+      "name": "Talia",
+      "email": "taliaalnayef3@gmail.com",
+      "password": "$2b$10$q26wVi38kREo4xtHoR.Xe.I6xeFtW9I0clToJfqU02kC5Q0wtzFLW",
+      "role": "customer"
     }
   ],
   "products": [
@@ -42,7 +66,7 @@
       "name": "Bananas",
       "category": "Fruits",
       "price": 25,
-      "stock": 68,
+      "stock": 42,
       "image": "https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?auto=format&fit=crop&w=600&q=80",
       "description": "Sweet yellow bananas"
     },
@@ -52,7 +76,7 @@
       "name": "Oranges",
       "category": "Fruits",
       "price": 30,
-      "stock": 60,
+      "stock": 57,
       "image": "https://images.unsplash.com/photo-1547514701-42782101795e?auto=format&fit=crop&w=600&q=80",
       "description": "Juicy fresh oranges"
     },
@@ -62,7 +86,7 @@
       "name": "Strawberries",
       "category": "Fruits",
       "price": 55,
-      "stock": 35,
+      "stock": 8,
       "image": "https://images.unsplash.com/photo-1464965911861-746a04b4bca6?auto=format&fit=crop&w=600&q=80",
       "description": "Sweet red strawberries"
     },
@@ -92,7 +116,7 @@
       "name": "Carrots",
       "category": "Vegetables",
       "price": 22,
-      "stock": 55,
+      "stock": 52,
       "image": "https://images.unsplash.com/photo-1445282768818-728615cc910a?auto=format&fit=crop&w=600&q=80",
       "description": "Crunchy carrots"
     },
@@ -352,7 +376,7 @@
       "name": "kinder bueno",
       "category": "Snacks",
       "price": 42,
-      "stock": 10,
+      "stock": 8,
       "image": "https://m.media-amazon.com/images/I/71X6mI3o24L.jpg",
       "description": "ta3mha helw w ghalya"
     },
@@ -365,6 +389,16 @@
       "stock": 10,
       "image": "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcSwkaX9fEmY3rgulgBGlXN2JS8NxaahGPnWntG4FWe1Sthecg09DEST2pU9-ztt-KFdx9xFf-hUBdTmi7uft-oQTeFYCbijFeRvzFqKy0suiWZcPDgx0SRY_9liXdr9&usqp=CAc",
       "description": "hara2a gedan w ghalya bas naw3an mah helwa"
+    },
+    {
+      "id": "1777314140065",
+      "_id": "1777314140065",
+      "name": "pepsi",
+      "category": "Drinks",
+      "price": 17,
+      "stock": 8,
+      "image": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcQJifnn3kwrCGbUQdOJFgXYxh_6Z0r5IrSsbu-lJc77L3Bof8uUHOWTn9aGf0Z668A8toe9ucNoZ5R_IGd3_hReTn2IvWHj1yKUk7o6-9eXdkRKoHbJ40mYbfWXvaQM4Hnw5tG8&usqp=CAc",
+      "description": "btgeb cancer"
     }
   ],
   "orders": [
@@ -401,7 +435,7 @@
       "totalPrice": 45,
       "address": "tagmo3 awal",
       "paymentMethod": "Cash on Delivery",
-      "status": "Pending",
+      "status": "Delivered",
       "createdAt": "2026-04-27T15:20:55.618Z"
     },
     {
@@ -462,7 +496,7 @@
       "totalPrice": 97,
       "address": "circle k",
       "paymentMethod": "Credit Card",
-      "status": "Pending",
+      "status": "Processing",
       "createdAt": "2026-04-27T17:34:35.307Z"
     },
     {
@@ -488,21 +522,252 @@
       "createdAt": "2026-04-27T17:43:57.024Z"
     },
     {
-      "id": "1777312270450",
-      "_id": "1777312270450",
+      "id": "1777314013185",
+      "_id": "1777314013185",
+      "user": "1777313920241",
+      "items": [
+        {
+          "product": "1777309773562",
+          "quantity": 1,
+          "price": 42
+        }
+      ],
+      "totalPrice": 42,
+      "address": "First Settlment New Cairo",
+      "paymentMethod": "Cash on Delivery",
+      "status": "Pending",
+      "createdAt": "2026-04-27T18:20:13.185Z"
+    },
+    {
+      "id": "1779214904960",
+      "_id": "1779214904960",
+      "user": "1777303137080",
+      "items": [
+        {
+          "product": "4",
+          "quantity": 1,
+          "price": 55
+        }
+      ],
+      "totalPrice": 55,
+      "address": "Heliopolis El Moshir Ismail st. - behind Sheraton",
+      "paymentMethod": "Cash on Delivery",
+      "status": "Pending",
+      "createdAt": "2026-05-19T18:21:44.960Z"
+    },
+    {
+      "id": "1779214961303",
+      "_id": "1779214961303",
+      "user": "1777303137080",
+      "items": [
+        {
+          "product": "3",
+          "quantity": 1,
+          "price": 30
+        }
+      ],
+      "totalPrice": 30,
+      "address": "Heliopolis El Moshir Ismail st. - behind Sheraton",
+      "paymentMethod": "Cash on Delivery",
+      "status": "Pending",
+      "createdAt": "2026-05-19T18:22:41.303Z"
+    },
+    {
+      "id": "1779215207650",
+      "_id": "1779215207650",
+      "user": "1777303137080",
+      "items": [
+        {
+          "product": "3",
+          "quantity": 1,
+          "price": 30
+        }
+      ],
+      "totalPrice": 30,
+      "address": "First Settlment New Cairo",
+      "paymentMethod": "Cash on Delivery",
+      "status": "Pending",
+      "createdAt": "2026-05-19T18:26:47.650Z"
+    },
+    {
+      "id": "1779215293362",
+      "_id": "1779215293362",
       "user": "1777303137080",
       "items": [
         {
           "product": "2",
-          "quantity": 2,
+          "quantity": 1,
           "price": 25
         }
       ],
-      "totalPrice": 50,
-      "address": "khcikec",
+      "totalPrice": 25,
+      "address": "First Settlment New Cairo",
       "paymentMethod": "Cash on Delivery",
       "status": "Pending",
-      "createdAt": "2026-04-27T17:51:10.450Z"
+      "createdAt": "2026-05-19T18:28:13.362Z"
+    },
+    {
+      "id": "1779215520302",
+      "_id": "1779215520302",
+      "user": "1777303137080",
+      "items": [
+        {
+          "product": "1777309773562",
+          "quantity": 1,
+          "price": 42
+        }
+      ],
+      "totalPrice": 42,
+      "address": "First Settlment New Cairo",
+      "paymentMethod": "Cash on Delivery",
+      "status": "Pending",
+      "createdAt": "2026-05-19T18:32:00.302Z"
+    },
+    {
+      "id": "1779215621320",
+      "_id": "1779215621320",
+      "user": "1779215563553",
+      "items": [
+        {
+          "product": "2",
+          "quantity": 1,
+          "price": 25
+        }
+      ],
+      "totalPrice": 25,
+      "address": "First Settlment New Cairo",
+      "paymentMethod": "Cash on Delivery",
+      "status": "Pending",
+      "createdAt": "2026-05-19T18:33:41.320Z"
+    },
+    {
+      "id": "1779215999842",
+      "_id": "1779215999842",
+      "user": "1779215563553",
+      "items": [
+        {
+          "product": "2",
+          "quantity": 1,
+          "price": 25
+        }
+      ],
+      "totalPrice": 25,
+      "address": "First Settlment New Cairo",
+      "paymentMethod": "Cash on Delivery",
+      "status": "Pending",
+      "createdAt": "2026-05-19T18:39:59.842Z"
+    },
+    {
+      "id": "1779216180789",
+      "_id": "1779216180789",
+      "user": "1779215563553",
+      "items": [
+        {
+          "product": "2",
+          "quantity": 1,
+          "price": 25
+        }
+      ],
+      "totalPrice": 25,
+      "address": "First Settlment New Cairo",
+      "paymentMethod": "Cash on Delivery",
+      "status": "Pending",
+      "createdAt": "2026-05-19T18:43:00.789Z"
+    },
+    {
+      "id": "1779216209884",
+      "_id": "1779216209884",
+      "user": "1777303137080",
+      "items": [
+        {
+          "product": "3",
+          "quantity": 1,
+          "price": 30
+        }
+      ],
+      "totalPrice": 30,
+      "address": "First Settlment New Cairo",
+      "paymentMethod": "Cash on Delivery",
+      "status": "Pending",
+      "createdAt": "2026-05-19T18:43:29.884Z"
+    },
+    {
+      "id": "1779216437805",
+      "_id": "1779216437805",
+      "user": "1777303137080",
+      "items": [
+        {
+          "product": "2",
+          "quantity": 1,
+          "price": 25
+        }
+      ],
+      "totalPrice": 25,
+      "address": "First Settlment New Cairo",
+      "paymentMethod": "Cash on Delivery",
+      "status": "Pending",
+      "createdAt": "2026-05-19T18:47:17.805Z"
+    },
+    {
+      "id": "1779216621608",
+      "_id": "1779216621608",
+      "user": "1779216589777",
+      "items": [
+        {
+          "product": "2",
+          "quantity": 1,
+          "price": 25
+        }
+      ],
+      "totalPrice": 25,
+      "address": "First Settlment New Cairo",
+      "paymentMethod": "Cash on Delivery",
+      "status": "Pending",
+      "createdAt": "2026-05-19T18:50:21.608Z"
+    },
+    {
+      "id": "1779216791467",
+      "_id": "1779216791467",
+      "user": "1779216589777",
+      "items": [
+        {
+          "product": "2",
+          "quantity": 1,
+          "price": 25
+        },
+        {
+          "product": "7",
+          "quantity": 1,
+          "price": 22
+        }
+      ],
+      "totalPrice": 47,
+      "address": "First Settlment New Cairo",
+      "paymentMethod": "Cash on Delivery",
+      "status": "Confirmed",
+      "createdAt": "2026-05-19T18:53:11.467Z"
+    },
+    {
+      "id": "1779216938599",
+      "_id": "1779216938599",
+      "user": "1779215563553",
+      "items": [
+        {
+          "product": "2",
+          "quantity": 1,
+          "price": 25
+        },
+        {
+          "product": "7",
+          "quantity": 2,
+          "price": 22
+        }
+      ],
+      "totalPrice": 69,
+      "address": "First Settlment New Cairo",
+      "paymentMethod": "Cash on Delivery",
+      "status": "Confirmed",
+      "createdAt": "2026-05-19T18:55:38.599Z"
     }
   ]
 }

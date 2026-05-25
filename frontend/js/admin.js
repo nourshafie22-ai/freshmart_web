@@ -85,12 +85,21 @@ async function loadAdminProducts() {
           <h4>${product.name}</h4>
           <p>Category: ${product.category}</p>
           <p>Price: EGP ${product.price}</p>
-          <p>Stock: ${product.stock}</p>
+          <p>Stock: <strong id="product-stock-${product._id}">${product.stock}</strong></p>
         </div>
 
-        <button class="btn danger" onclick="deleteProduct('${product._id}')">
-          Delete
-        </button>
+        <div class="admin-product-actions">
+          <input
+            type="number"
+            id="stock-change-${product._id}"
+            min="1"
+            value="1"
+            aria-label="Stock amount for ${product.name}"
+          />
+          <button class="btn compact" onclick="changeProductStock('${product._id}', 1)">Add</button>
+          <button class="btn compact secondary-action" onclick="changeProductStock('${product._id}', -1)">Remove</button>
+          <button class="btn danger compact" onclick="deleteProduct('${product._id}')">Delete</button>
+        </div>
       </div>
     `).join("");
 
@@ -126,6 +135,46 @@ async function deleteProduct(productId) {
   }
 }
 
+async function changeProductStock(productId, direction) {
+  const token = getToken();
+  const amountInput = document.getElementById(`stock-change-${productId}`);
+  const amount = Number(amountInput ? amountInput.value : 1);
+
+  if (!Number.isInteger(amount) || amount <= 0) {
+    showAdminToast("Enter a whole stock amount greater than zero.", "error");
+    return;
+  }
+
+  try {
+    const response = await fetch(`${API_BASE_URL}/products/${productId}/stock`, {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`
+      },
+      body: JSON.stringify({ change: amount * direction })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      showAdminToast(data.message || "Failed to update stock.", "error");
+      return;
+    }
+
+    const stockElement = document.getElementById(`product-stock-${productId}`);
+
+    if (stockElement) {
+      stockElement.textContent = data.stock;
+    }
+
+    showAdminToast(`Stock updated to ${data.stock}.`, "success");
+
+  } catch (error) {
+    showAdminToast("Server error. Try again later.", "error");
+  }
+}
+
 async function loadAdminOrders() {
   const container = document.getElementById("admin-orders");
 
@@ -157,24 +206,29 @@ async function loadAdminOrders() {
     container.innerHTML = orders.map(order => `
       <div class="order-card">
         <h3>Order ID: ${order._id}</h3>
-        <p>Customer: ${order.user?.name || "Unknown"}</p>
-        <p>Email: ${order.user?.email || "Unknown"}</p>
+        <p>Customer: ${order.user && order.user.name ? order.user.name : "Unknown"}</p>
+        <p>Email: ${order.user && order.user.email ? order.user.email : "Unknown"}</p>
         <p>Total: EGP ${order.totalPrice}</p>
         <p>Address: ${order.address}</p>
-        <p>Status: <strong>${order.status}</strong></p>
+        <p>Status: <strong id="order-status-${order._id}">${order.status}</strong></p>
 
-        <select onchange="updateOrderStatus('${order._id}', this.value)">
+        <select id="order-select-${order._id}" onchange="updateOrderStatus('${order._id}', this.value)">
+          <option value="Confirmed" ${order.status === "Confirmed" ? "selected" : ""}>Confirmed</option>
           <option value="Pending" ${order.status === "Pending" ? "selected" : ""}>Pending</option>
           <option value="Processing" ${order.status === "Processing" ? "selected" : ""}>Processing</option>
           <option value="Delivered" ${order.status === "Delivered" ? "selected" : ""}>Delivered</option>
           <option value="Cancelled" ${order.status === "Cancelled" ? "selected" : ""}>Cancelled</option>
         </select>
 
+        <button class="btn danger" onclick="deleteOrder('${order._id}')">
+          Delete Order
+        </button>
+
         <h4>Items:</h4>
         <ul>
           ${order.items.map(item => `
             <li>
-              ${item.product?.name || "Product"} -
+              ${item.product && item.product.name ? item.product.name : "Product"} -
               Quantity: ${item.quantity} -
               Price: EGP ${item.price}
             </li>
@@ -202,13 +256,63 @@ async function updateOrderStatus(orderId, status) {
     });
 
     if (!response.ok) {
-      alert("Failed to update order status.");
+      showAdminToast("Failed to update order status.", "error");
+      loadAdminOrders();
       return;
     }
 
-    alert("Order status updated.");
+    const statusElement = document.getElementById(`order-status-${orderId}`);
+
+    if (statusElement) {
+      statusElement.textContent = status;
+    }
+
+    showAdminToast(`Order marked as ${status}.`, "success");
 
   } catch (error) {
-    alert("Server error.");
+    showAdminToast("Server error. Try again later.", "error");
+    loadAdminOrders();
   }
+}
+
+async function deleteOrder(orderId) {
+  const token = getToken();
+
+  const confirmDelete = confirm("Are you sure you want to delete this order?");
+
+  if (!confirmDelete) return;
+
+  try {
+    const response = await fetch(`${API_BASE_URL}/orders/${orderId}`, {
+      method: "DELETE",
+      headers: {
+        Authorization: `Bearer ${token}`
+      }
+    });
+
+    if (!response.ok) {
+      showAdminToast("Failed to delete order.", "error");
+      return;
+    }
+
+    showAdminToast("Order deleted successfully.", "success");
+    loadAdminOrders();
+
+  } catch (error) {
+    showAdminToast("Server error. Try again later.", "error");
+  }
+}
+
+function showAdminToast(message, type = "success") {
+  const toast = document.getElementById("admin-toast");
+
+  if (!toast) return;
+
+  toast.textContent = message;
+  toast.className = `toast ${type}`;
+
+  clearTimeout(showAdminToast.timeoutId);
+  showAdminToast.timeoutId = setTimeout(() => {
+    toast.classList.add("hidden");
+  }, 2800);
 }

@@ -139,13 +139,22 @@ async function placeOrder(event) {
 
     if (!response.ok) {
       showMessage("checkoutMessage", data.message || "Order failed", "error");
+      showUserToast(data.message || "Order failed", "error");
       return;
     }
 
     localStorage.removeItem("cart");
     updateCartCount();
 
-    showMessage("checkoutMessage", "Order placed successfully.", "success");
+    const currentUser = getUser();
+    const emailAddress = data.emailTo || (currentUser && currentUser.email) || "your account email";
+    const emailMessage = data.emailSent
+      ? `Confirmation email sent to ${emailAddress}.`
+      : `Order email was not sent because SMTP is not configured. Recipient would be ${emailAddress}.`;
+    const successMessage = `Order placed successfully. ${emailMessage}`;
+
+    showMessage("checkoutMessage", successMessage, "success");
+    showUserToast(successMessage, "success");
 
     setTimeout(() => {
       window.location.href = "orders.html";
@@ -153,5 +162,26 @@ async function placeOrder(event) {
 
   } catch (error) {
     showMessage("checkoutMessage", "Server error. Try again later.", "error");
+    showUserToast("Server error. Try again later.", "error");
   }
+}
+
+function showUserToast(message, type = "success") {
+  let toast = document.getElementById("user-toast");
+
+  if (!toast) {
+    toast = document.createElement("div");
+    toast.id = "user-toast";
+    toast.setAttribute("role", "status");
+    toast.setAttribute("aria-live", "polite");
+    document.body.appendChild(toast);
+  }
+
+  toast.textContent = message;
+  toast.className = `toast ${type}`;
+
+  clearTimeout(showUserToast.timeoutId);
+  showUserToast.timeoutId = setTimeout(() => {
+    toast.classList.add("hidden");
+  }, 3000);
 }
