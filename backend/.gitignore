@@ -1,0 +1,3 @@
+.env
+email-outbox.json
+node_modules/
